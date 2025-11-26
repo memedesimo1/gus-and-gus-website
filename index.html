@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gus & Gus Place | Rehoboth Beach Classic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #005bbb;
+      --secondary: #f9c404;
+      --accent: #e63946;
+      --dark: #1e1b18;
+      --light: #fff9ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Source Sans 3', sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 249, 239, 0.95);
+      border-bottom: 4px solid var(--primary);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-wrapper {
+      width: min(1200px, 94%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.9rem;
+      color: var(--primary);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      padding: 0;
+      margin: 0;
+    }
+
+    nav a {
+      color: var(--dark);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 1rem;
+      color: #fff;
+      background: linear-gradient(120deg, rgba(0, 91, 187, 0.7), rgba(230, 57, 70, 0.55)),
+        url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 2.5rem;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--dark);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    main section {
+      width: min(1100px, 92%);
+      margin: 0 auto;
+      padding: 4rem 0;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.6rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    .about {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      background: #fff;
+      padding: 2rem;
+      border: 5px solid var(--secondary);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.07);
+    }
+
+    .about p {
+      font-size: 1.05rem;
+    }
+
+    .about img {
+      border-radius: 16px;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .menu-card {
+      background: #fff;
+      border-radius: 18px;
+      border: 3px solid var(--primary);
+      padding: 1.5rem;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .menu-card h3 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.8rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu-card li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(30, 27, 24, 0.3);
+      padding: 0.4rem 0;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .menu-card li:last-child {
+      border-bottom: none;
+    }
+
+    .location {
+      background: #fff;
+      border-radius: 20px;
+      border: 5px solid var(--accent);
+      padding: 2rem;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .location-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-weight: 600;
+    }
+
+    .map {
+      margin-top: 1.5rem;
+      border-radius: 18px;
+      overflow: hidden;
+      min-height: 300px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .gallery-grid img {
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 3px solid #fff;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+      border-top: 5px solid var(--secondary);
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.8rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--secondary);
+      margin: 0 0.3rem;
+      color: var(--dark);
+      transition: transform 0.2s ease;
+    }
+
+    .socials a:hover {
+      transform: translateY(-4px);
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .menu-card li {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrapper">
+      <div class="logo">Gus & Gus Place</div>
+      <nav>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <div class="hero-content">
+        <h1>Gus & Gus Place – Since 1956</h1>
+        <p>A Rehoboth Beach Boardwalk Classic</p>
+        <a href="#menu" class="btn">View Menu</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="section-title">About Gus & Gus Place</h2>
+      <p class="section-subtitle">Family-run since 1956</p>
+      <div class="about">
+        <div>
+          <p>Family-run since 1956, Gus & Gus Place has been a beloved staple on the Rehoboth Beach boardwalk. Generations of locals and visitors have lined up for crispy fried chicken, sizzling cheesesteaks, juicy burgers, legendary boardwalk fries, and the friendly smiles that come with every order.</p>
+          <p>Step up to the window, hear the seagulls, feel the ocean breeze, and taste the nostalgia. We’re proud to serve comfort food favorites with the same recipes, the same passion, and the same boardwalk charm that made us famous nearly seven decades ago.</p>
+        </div>
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Rehoboth beach boardwalk">
+      </div>
+    </section>
+
+    <section id="menu">
+      <h2 class="section-title">Boardwalk Menu</h2>
+      <p class="section-subtitle">Bright lights • salty air • sizzling grill</p>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h3>Fried Chicken</h3>
+          <ul>
+            <li><span>Fried Chicken Basket</span><span>$13.99</span></li>
+            <li><span>3-Piece Dark Meat</span><span>$11.99</span></li>
+            <li><span>Chicken & Fries Combo</span><span>$12.99</span></li>
+          </ul>
+        </div>
+        <div class="menu-card">
+          <h3>Cheesesteaks</h3>
+          <ul>
+            <li><span>Cheesesteak</span><span>$10.99</span></li>
+            <li><span>Chicken Cheesesteak</span><span>$10.49</span></li>
+            <li><span>The Works</span><span>$11.99</span></li>
+          </ul>
+        </div>
+        <div class="menu-card">
+          <h3>Burgers</h3>
+          <ul>
+            <li><span>Boardwalk Burger</span><span>$9.49</span></li>
+            <li><span>Double Gus Burger</span><span>$11.49</span></li>
+            <li><span>Cheeseburger Deluxe</span><span>$10.49</span></li>
+          </ul>
+        </div>
+        <div class="menu-card">
+          <h3>Hot Dogs</h3>
+          <ul>
+            <li><span>Coney Dog</span><span>$6.99</span></li>
+            <li><span>Chili Cheese Dog</span><span>$7.99</span></li>
+            <li><span>Boardwalk Dog</span><span>$6.49</span></li>
+          </ul>
+        </div>
+        <div class="menu-card">
+          <h3>Fries & Sides</h3>
+          <ul>
+            <li><span>Boardwalk Fries</span><span>$5.49</span></li>
+            <li><span>Old Bay Fries</span><span>$5.99</span></li>
+            <li><span>Coleslaw</span><span>$3.49</span></li>
+          </ul>
+        </div>
+        <div class="menu-card">
+          <h3>Drinks</h3>
+          <ul>
+            <li><span>Fresh Lemonade</span><span>$3.99</span></li>
+            <li><span>Hand-Spun Shake</span><span>$5.99</span></li>
+            <li><span>Fountain Soda</span><span>$2.99</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <h2 class="section-title">Find Us</h2>
+      <p class="section-subtitle">On the Rehoboth Beach Boardwalk</p>
+      <div class="location">
+        <div class="location-info">
+          <div>📍 On the Rehoboth Beach Boardwalk, Rehoboth Beach, Delaware</div>
+          <div>🕘 Open Seasonally • 11 AM – 10 PM</div>
+        </div>
+        <div class="map">
+          <iframe style="border:0; width:100%; height:100%;" loading="lazy" allowfullscreen
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3064.503323367976!2d-75.08490322362891!3d38.71803675858256!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b8a786c85870f1%3A0xc6da197b9521230d!2sRehoboth%20Beach%20Boardwalk!5e0!3m2!1sen!2sus!4v1716768000000"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2 class="section-title">Boardwalk Gallery</h2>
+      <p class="section-subtitle">sunsets • neon lights • classic eats</p>
+      <div class="gallery-grid">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Boardwalk fries">
+        <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?auto=format&fit=crop&w=800&q=80" alt="Walk-up food window">
+        <img src="https://images.unsplash.com/photo-1501686637-b7aa9c48a882?auto=format&fit=crop&w=800&q=80" alt="Beach boardwalk at sunset">
+        <img src="https://images.unsplash.com/photo-1481391032119-d89fee407e44?auto=format&fit=crop&w=800&q=80" alt="Classic diner dessert">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">Gus & Gus Place – Rehoboth Beach, DE</div>
+    <div class="socials">
+      <a href="https://www.facebook.com" aria-label="Facebook">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M22 12.07C22 6.55 17.52 2 12 2S2 6.55 2 12.07C2 17.1 5.66 21.24 10.44 22v-6.91H7.9v-3.02h2.54V9.41c0-2.5 1.47-3.89 3.72-3.89 1.08 0 2.22.2 2.22.2v2.46h-1.25c-1.23 0-1.62.77-1.62 1.56v1.87h2.76l-.44 3.02h-2.32V22C18.34 21.24 22 17.1 22 12.07Z" fill="#1e1b18"/>
+        </svg>
+      </a>
+    </div>
+    <p style="margin-top:0.8rem; font-size:0.85rem; letter-spacing:0.1em;">© 2025 Gus & Gus Place • Boardwalk born & raised</p>
+  </footer>
+</body>
+</html>
